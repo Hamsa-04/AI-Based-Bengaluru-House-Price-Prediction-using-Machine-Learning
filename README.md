@@ -2,9 +2,16 @@
 
 ## 📌 Project Overview
 
-This project uses Machine Learning to predict house prices in Bengaluru based on property details such as location, total area, BHK, bathrooms, balcony, and area type.
+This project is an AI-based house price prediction system developed using Machine Learning. It predicts Bengaluru house prices based on property details such as location, total area, BHK, bathrooms, balcony, and area type.
 
-The project includes data preprocessing, exploratory data analysis, feature engineering, model training, model evaluation, and a Streamlit web application for price prediction.
+The project covers data preprocessing, exploratory data analysis, feature engineering, model training, model evaluation, and deployment using Streamlit.
+
+## 🎯 Objectives
+
+- Predict house prices in Bengaluru using Machine Learning.
+- Analyze the factors affecting house prices.
+- Compare different Machine Learning regression models.
+- Build a user-friendly web application for house price prediction.
 
 ## 🛠️ Technologies Used
 
@@ -19,9 +26,9 @@ The project includes data preprocessing, exploratory data analysis, feature engi
 
 ## 📊 Dataset
 
-The project uses the Bengaluru House Price dataset obtained from Kaggle.
+The Bengaluru House Price dataset was obtained from Kaggle.
 
-The dataset contains information about:
+Important features include:
 
 - Location
 - Total square feet
@@ -33,36 +40,45 @@ The dataset contains information about:
 
 ## 🔧 Data Preprocessing
 
-The following preprocessing techniques were performed:
+The following preprocessing steps were performed:
 
-- Missing-value handling
+- Missing value handling
 - Data cleaning
 - Outlier removal
 - Feature engineering
 - One-hot encoding
 - Train-test splitting
 
-A `sqft_per_bhk` feature was also created to improve prediction.
+A new feature called `sqft_per_bhk` was created using:
+
+    sqft_per_bhk = total_sqft / bhk
 
 ## 🤖 Machine Learning Models
 
-The following models were evaluated:
+The following Machine Learning models were trained and evaluated:
 
 1. Linear Regression
 2. Decision Tree Regressor
 3. Random Forest Regressor
 4. Gradient Boosting Regressor
 
-Model performance was evaluated using:
+The models were evaluated using:
 
 - R² Score
 - Mean Absolute Error (MAE)
 
-Target leakage was identified and removed during model development to ensure a more reliable evaluation.
+## 📈 Model Performance
 
-## 🌲 Final Prediction System
+After correcting target leakage and evaluating the models, the final Log-Transformed Random Forest model achieved:
 
-A Random Forest-based model was integrated into a Streamlit application.
+- R² Score: 73.25%
+- MAE: 24.98 lakhs
+
+The `price_per_sqft` feature was removed because it was calculated using the target variable `price`, which could cause target leakage.
+
+## 🏠 Streamlit Application
+
+A Streamlit web application was developed for house price prediction.
 
 Users can enter:
 
@@ -75,9 +91,51 @@ Users can enter:
 
 The application then predicts the estimated house price in Indian lakhs.
 
-## 💻 Running the Application
+### Example Prediction
 
-Install the required packages:
+Location: Whitefield
 
-```bash
-pip install -r requirements.txt
+Total Area: 1500 sqft
+
+BHK: 2
+
+Bathrooms: 2
+
+Balcony: 1
+
+Area Type: Super built-up Area
+
+Predicted Price: ₹75.86 Lakhs
+
+## 📁 Project Structure
+
+    AI-Bengaluru-House-Price-Prediction/
+    │
+    ├── app.py
+    ├── Bengaluru_House_Data_Cleaned.csv
+    ├── bengaluru_house_price_final_model.pkl
+    ├── final_feature_columns.pkl
+    ├── README.md
+    ├── requirements.txt
+    └── .gitignore
+
+## 🚀 How to Run
+
+### Run the Streamlit application
+
+    streamlit run app.py
+
+The application will open in your web browser.
+
+## 🔮 Future Improvements
+
+- Improve prediction accuracy.
+- Add more property-related features.
+- Improve handling of new locations.
+- Try advanced Machine Learning algorithms.
+- Add interactive data visualizations.
+- Deploy the application online.
+
+## 👩‍💻 Author
+
+Hamsa H V
